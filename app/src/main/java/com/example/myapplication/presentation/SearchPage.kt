@@ -303,24 +303,6 @@ private fun CategoryCard(
                     .align(Alignment.TopStart)
             )
 
-            Box(
-                modifier = Modifier
-                    .align(Alignment.BottomEnd)
-                    .offset(x = 12.dp, y = 10.dp)
-                    .rotate(25f)
-                    .size(60.dp)
-                    .clip(RoundedCornerShape(AppRadius.m))
-                    .background(Color.White.copy(alpha = 0.25f))
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.logo),
-                    contentDescription = null,
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(Margin.s),
-                    tint = Color.White.copy(alpha = 0.7f)
-                )
-            }
         }
     }
 }

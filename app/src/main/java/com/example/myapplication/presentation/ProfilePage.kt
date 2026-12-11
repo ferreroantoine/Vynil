@@ -50,15 +50,15 @@ data class CreatedBlindtest(
 )
 
 private val sampleRecentBlindtests = listOf(
-    RecentBlindtest("1", "K-Pop Top Hits", "9/10", "Hier", R.drawable.pp_example_background),
-    RecentBlindtest("2", "Années 2000", "8/10", "Il y a 3 jours", R.drawable.vinyl),
-    RecentBlindtest("3", "Rock & Metal", "10/10", "Il y a 5 jours", R.drawable.logo),
+    RecentBlindtest("1", "K-Pop Top Hits", "10/10", "Hier", R.drawable.pp_example_background),
+    RecentBlindtest("1", "K-Pop Top Hits", "10/10", "Hier", R.drawable.pp_example_background),
+    RecentBlindtest("1", "K-Pop Top Hits", "10/10", "Hier", R.drawable.pp_example_background),
 )
 
 private val sampleCreatedBlindtests = listOf(
-    CreatedBlindtest("1", "Mes Pépites Hip-Hop", 15, R.drawable.vinyl),
-    CreatedBlindtest("2", "Blindtest French Touch", 20, R.drawable.pp_example_background),
-    CreatedBlindtest("3", "OST Animes Cultes", 12, R.drawable.logo),
+    CreatedBlindtest("1", "Mon blindtest", 15, R.drawable.vinyl),
+    CreatedBlindtest("1", "Mon blindtest", 15, R.drawable.vinyl),
+    CreatedBlindtest("1", "Mon blindtest", 15, R.drawable.vinyl),
 )
 
 @Composable
