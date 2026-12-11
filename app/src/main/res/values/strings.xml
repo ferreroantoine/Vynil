@@ -8,11 +8,6 @@
     <string name="nav_search">Recherche</string>
     <string name="nav_library">Bibliothèque</string>
     <string name="nav_create">Créer</string>
-    <string name="nav_close_create_menu">Fermer le menu de création</string>
-    <string name="create_menu_blind_test_title">Blind test</string>
-    <string name="create_menu_blind_test_description">Crée ton propre blind test.</string>
-    <string name="create_menu_lobby_title">Lobby</string>
-    <string name="create_menu_lobby_description">Crée un lobby et joue avec tes amis.</string>
     <string name="profile_score_global">Score global</string>
     <string name="profile_followers">Abonnés</string>
     <string name="profile_following">Abonnements</string>

@@ -4,19 +4,14 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.LibraryMusic
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.LibraryMusic
 import androidx.compose.material.icons.outlined.Search
@@ -32,24 +27,20 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
-import com.example.myapplication.app.ShrinkOnPressBox
 import com.example.myapplication.data.Home
 import com.example.myapplication.data.Leaderboard
 import com.example.myapplication.data.Library
 import com.example.myapplication.data.MainTab
 import com.example.myapplication.data.Profile
 import com.example.myapplication.data.Search
-import com.example.myapplication.presentation.CreateMenu
 import com.example.myapplication.presentation.HomePage
 import com.example.myapplication.presentation.LeaderboardPage
 import com.example.myapplication.presentation.LibraryPage
@@ -59,7 +50,6 @@ import com.example.myapplication.ui.theme.ColorTheme
 import com.example.myapplication.ui.theme.MyApplicationTheme
 
 private const val NAV_BAR_ALPHA = 0.8f
-private val CLOSE_CREATE_MENU_SIZE = 48.dp
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -75,17 +65,11 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun VynilAppMain(){
     var selectedTab by rememberSaveable { mutableStateOf(MainTab.HOME)}
-    var isCreateMenuOpen by rememberSaveable { mutableStateOf(false) }
     Scaffold(
         bottomBar = {
             VynilBottomBar(
                 selectedTab = selectedTab,
-                isCreateMenuOpen = isCreateMenuOpen,
-                onTabSelected = {
-                    selectedTab = it
-                    isCreateMenuOpen = false
-                },
-                onCreateClick = { isCreateMenuOpen = !isCreateMenuOpen }
+                onTabSelected = { selectedTab = it }
             )
         }
     ) { padding ->
@@ -133,23 +117,13 @@ fun VynilAppMain(){
                     }
                 )
             }
-            if (isCreateMenuOpen) {
-                CreateMenu(
-                    bottomPadding = bottomBarHeight,
-                    onDismiss = { isCreateMenuOpen = false },
-                    onCreateBlindTest = { isCreateMenuOpen = false },
-                    onCreateLobby = { isCreateMenuOpen = false }
-                )
-            }
         }
     }
 }
 @Composable
 private fun VynilBottomBar(
     selectedTab: MainTab,
-    isCreateMenuOpen: Boolean,
-    onTabSelected: (MainTab) -> Unit,
-    onCreateClick: () -> Unit
+    onTabSelected: (MainTab) -> Unit
 ) {
     NavigationBar(
         containerColor = MaterialTheme.colorScheme.background.copy(alpha = NAV_BAR_ALPHA)
@@ -178,56 +152,22 @@ private fun VynilBottomBar(
             selectedIcon = Icons.Filled.LibraryMusic,
             label = stringResource(R.string.nav_library)
         )
-        VynilCreateItem(
-            isMenuOpen = isCreateMenuOpen,
-            onClick = onCreateClick
+        NavigationBarItem(
+            selected = false,
+            onClick = {},
+            icon = {
+                Icon(
+                    imageVector = Icons.Outlined.Add,
+                    contentDescription = null
+                )
+            },
+            label = { Text(stringResource(R.string.nav_create)) },
+            colors = NavigationBarItemDefaults.colors(
+                unselectedIconColor = MaterialTheme.colorScheme.onBackground,
+                unselectedTextColor = MaterialTheme.colorScheme.onBackground,
+                indicatorColor = Color.Transparent
+            )
         )
-    }
-}
-
-@Composable
-private fun RowScope.VynilCreateItem(
-    isMenuOpen: Boolean,
-    onClick: () -> Unit
-) {
-    Box(
-        modifier = Modifier
-            .weight(1f)
-            .align(Alignment.CenterVertically),
-        contentAlignment = Alignment.Center
-    ) {
-        ShrinkOnPressBox(onClick = onClick) {
-            if (isMenuOpen) {
-                Box(
-                    modifier = Modifier
-                        .size(CLOSE_CREATE_MENU_SIZE)
-                        .background(
-                            color = MaterialTheme.colorScheme.onBackground,
-                            shape = CircleShape
-                        ),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        imageVector = Icons.Outlined.Close,
-                        contentDescription = stringResource(R.string.nav_close_create_menu),
-                        tint = MaterialTheme.colorScheme.background
-                    )
-                }
-            } else {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Icon(
-                        imageVector = Icons.Outlined.Add,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onBackground
-                    )
-                    Text(
-                        text = stringResource(R.string.nav_create),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onBackground
-                    )
-                }
-            }
-        }
     }
 }
 
